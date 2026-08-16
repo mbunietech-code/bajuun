@@ -1,12 +1,16 @@
 import "../assets/css/hero.css";
 import heroImage from "../assets/image/hero.png";
+import { useContent } from "../admin/ContentContext.jsx";
 
 function Hero() {
+  const { content } = useContent();
+  const hero = content.hero;
+
   return (
     <section className="hero" id="home">
 
      {/*Background word? */}
-      <div className="hero-bg-text">BAJUUN</div>
+      <div className="hero-bg-text">{hero.bgText}</div>
 
       {/* Background lines */}
       <div className="hero-lines"></div>
@@ -17,20 +21,19 @@ function Hero() {
         <div className="hero-content">
 
           <h1>
-            <span>TURNING COMPLEX </span> IDEAS  
+            <span>{hero.titleLine1} </span>
             <br />
-           INTO CLEAN 
+            {hero.titleLine2}
             <br />
-            CODE
+            {hero.titleLine3}
           </h1>
 
           <p>
-            I design and build high-performance websites and applications 
-            that help businesses grow.
+            {hero.description}
           </p>
 
           <a href="#projects" className="hero-btn">
-            <span>SEE PROJECTS</span>
+            <span>{hero.button}</span>
             <strong>→</strong>
           </a>
 

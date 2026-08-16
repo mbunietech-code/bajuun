@@ -11,6 +11,7 @@ import Back_top from "./pages/back_top.jsx";
 import About from "./pages/about.jsx";
 import Projects from "./pages/Projects.jsx";
 import ServiceDetails from "./pages/service_details.jsx";
+import AdminLayout from "./admin/AdminLayout.jsx";
 
 function Home() {
   return (
@@ -27,19 +28,69 @@ function Home() {
 function App() {
   return (
     <>
-      <Nav />
-
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/service" element={<ServiceDetails />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
+        <Route path="/admin/dashboard" element={<AdminLayout />} />
 
-      {/* Zinawekwa hapa chini ili zionekane kwenye kurasa zote */}
-      <Back_top />
-      <Footer />
+        <Route
+          path="/"
+          element={
+            <>
+              <Nav />
+              <Home />
+              <Back_top />
+              <Footer />
+            </>
+          }
+        />
+
+        <Route
+          path="/about"
+          element={
+            <>
+              <Nav />
+              <About />
+              <Back_top />
+              <Footer />
+            </>
+          }
+        />
+
+        <Route
+          path="/service"
+          element={
+            <>
+              <Nav />
+              <ServiceDetails />
+              <Back_top />
+              <Footer />
+            </>
+          }
+        />
+
+        <Route
+          path="/projects"
+          element={
+            <>
+              <Nav />
+              <Projects />
+              <Back_top />
+              <Footer />
+            </>
+          }
+        />
+
+        <Route
+          path="/contact"
+          element={
+            <>
+              <Nav />
+              <Contact />
+              <Back_top />
+              <Footer />
+            </>
+          }
+        />
+      </Routes>
     </>
   );
 }
