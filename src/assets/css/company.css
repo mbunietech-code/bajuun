@@ -1,0 +1,262 @@
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+    position: relative;
+
+    width: 100%;
+
+    background: #21312c;
+
+    color: #ffffff;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   CLIENT MARQUEE
+========================================================= */
+
+.client-marquee {
+    position: relative;
+
+    width: 100%;
+
+    padding: 55px 0;
+
+    overflow: hidden;
+
+    background: #21312c;
+
+    border-top: 1px solid #21312c;
+    border-bottom: 1px solid #21312c;
+
+    white-space: nowrap;
+}
+
+
+/* Background grid */
+
+.client-marquee::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            #21312c,
+            transparent 1px
+        ),
+        linear-gradient(
+            #21312c,
+            transparent 1px
+        );
+background-size: 160px 160px;
+
+    pointer-events: none;
+}
+
+
+/* Left fade */
+
+.client-marquee::after {
+    content: "";
+
+    position: absolute;
+
+    z-index: 5;
+
+    top: 0;
+    left: 0;
+
+    width: 180px;
+    height: 100%;
+
+    background: linear-gradient(
+        to right,
+        #21312c,
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+
+/* Right fade */
+
+.client-marquee .client-track::after {
+    content: "";
+
+    position: fixed;
+
+    right: 0;
+
+    width: 180px;
+}
+
+
+/* =========================================================
+   MOVING TRACK
+========================================================= */
+
+.client-track {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    width: max-content;
+
+    gap: 110px;
+
+    animation: clientMarquee 25s linear infinite;
+
+    will-change: transform;
+}
+
+
+/* Pause animation */
+
+.client-marquee:hover .client-track {
+    animation-play-state: paused;
+}
+
+
+/* =========================================================
+   CLIENT ITEM
+========================================================= */
+
+.client-item {
+    min-width: 260px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    color: #555555;
+
+    cursor: default;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* =========================================================
+   CLIENT LOGO BOX
+========================================================= */
+
+.client-logo-box {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #1d1d1d;
+
+    border: 1px solid #333333;
+
+    overflow: hidden;
+
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+
+/* Logo */
+
+.client-logo-box img {
+    width: 44px;
+    height: 44px;
+
+    object-fit: contain;
+
+    filter: grayscale(1);
+
+    opacity: 0.55;
+
+    transition:
+        filter 0.3s ease,
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* Client name */
+
+.client-item span {
+    font-size: 20px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    color: #0f0d0d;
+
+    transition: color 0.3s ease;
+}
+
+
+/* =========================================================
+   CLIENT HOVER
+========================================================= */
+
+.client-item:hover {
+    transform: translateY(-4px);
+}
+
+.client-item:hover span {
+    color: #00e676;
+}
+
+.client-item:hover .client-logo-box {
+    background: #222222;
+
+    border-color: #00e676;
+}
+
+.client-item:hover img {
+    filter: grayscale(0);
+
+    opacity: 1;
+
+    transform: scale(1.05);
+}
+
+
+/* =========================================================
+   MARQUEE ANIMATION
+========================================================= */
+
+@keyframes clientMarquee {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+
+}

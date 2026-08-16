@@ -1,0 +1,51 @@
+/* =========================================================
+   BACK TO TOP (FIXED BUTTON)
+========================================================= */
+
+.back-top {
+    position: fixed;
+
+    /* Inakaa chini kulia kwenye screen */
+    bottom: 35px;
+    right: 35px;
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #00e676;
+    color: #111111;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    cursor: pointer;
+    z-index: 999; /* Inahakikisha inakaa juu ya elements zote */
+
+    box-shadow: 0 4px 15px rgba(0, 230, 118, 0.3);
+
+    transition: 
+        transform 0.3s ease, 
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.back-top:hover {
+    background: #ffffff;
+    color: #111111;
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 650px) {
+    .back-top {
+        bottom: 20px;
+        right: 20px;
+    }
+}

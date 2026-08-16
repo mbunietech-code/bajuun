@@ -12,6 +12,19 @@
 }
 
 /* LOGO */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
 .logo h2 {
   font-size: 26px;
   font-weight: 700;
@@ -63,5 +76,29 @@
 
   .menu-btn {
     display: block;
+  }
+
+  .nav-links.open {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    z-index: 999;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .nav-links.open a {
+    width: 100%;
+    padding: 16px;
+    text-align: center;
+    border-top: 1px solid #f0f0f0;
   }
 }
