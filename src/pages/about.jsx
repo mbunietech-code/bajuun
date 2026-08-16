@@ -1,7 +1,11 @@
 import "../assets/css/about.css";
 import aboutImage from "../assets/image/about.jpg";
+import { useContent } from "../admin/ContentContext.jsx";
 
 function About() {
+  const { content } = useContent();
+  const about = content.about;
+
   return (
     <section className="about-section" id="about">
 
@@ -12,24 +16,24 @@ function About() {
 
       {/* Page Heading */}
       <div className="about-header">
-        <span>About Me</span>
+        <span>{about.headingTop}</span>
 
         <h1>
-          About <strong>Me</strong>
+          {about.headingTitle} <strong>{about.headingStrong}</strong>
         </h1>
 
         <div className="about-breadcrumb">
           <a href="#home">Home</a>
           <b>•</b>
-          <span>About Me</span>
+          <span>{about.headingTop}</span>
         </div>
       </div>
 
       {/* Main Image */}
       <div className="about-image-wrapper">
         <img
-          src={aboutImage}
-          alt="Amiri working with client"
+          src={about.image || aboutImage}
+          alt={about.headingTop}
         />
       </div>
 
@@ -40,44 +44,42 @@ function About() {
         <div className="about-text">
 
           <span className="section-label">
-            About Me
+            {about.label}
           </span>
 
           <h2>
-            Professional <span>Problem</span>
+            {about.titlePrefix} <span>{about.titleHighlight}</span>
             <br />
-            <span>Solutions</span> For Digital Products
+            <span>{about.titleHighlight2}</span> {about.titleSuffix}
           </h2>
 
           <p>
-            I am a Full Stack Developer focused on building modern,
-            responsive and scalable digital solutions. I combine clean
-            code, creative thinking and user-centered design to create
-            products that solve real-world problems.
+            {about.description1}
           </p>
 
           <p>
-            I work across frontend and backend technologies to transform
-            ideas into reliable and user-friendly digital experiences.
+            {about.description2}
           </p>
 
           {/* Skills */}
           <div className="about-skills">
 
             <div className="skill-column">
-              <div>✓ <span>Branding &amp; Design</span></div>
-              <div>✓ <span>Web Development</span></div>
+              {about.skillsLeft.map((skill, i) => (
+                <div key={i}>✓ <span>{skill}</span></div>
+              ))}
             </div>
 
             <div className="skill-column">
-              <div>✓ <span>Digital Marketing</span></div>
-              <div>✓ <span>Product Design</span></div>
+              {about.skillsRight.map((skill, i) => (
+                <div key={i}>✓ <span>{skill}</span></div>
+              ))}
             </div>
 
           </div>
 
           <a href="#contact" className="about-btn">
-            <span>Learn More</span>
+            <span>{about.button}</span>
             <strong>→</strong>
           </a>
 
@@ -91,26 +93,27 @@ function About() {
 
           <div className="experience-card card-one">
             <div className="experience-icon">✦</div>
-            <span>Full Stack Developer</span>
+            <span>{about.role1}</span>
             <strong>↗</strong>
           </div>
 
           <div className="experience-card card-two">
             <div className="experience-icon">✦</div>
-            <span>UI/UX Designer</span>
+            <span>{about.role2}</span>
             <strong>↗</strong>
           </div>
 
           <div className="experience-card card-three">
             <div className="experience-icon">✦</div>
-            <span>Software Developer</span>
+            <span>{about.role3}</span>
             <strong>↗</strong>
           </div>
 
           <div className="experience-badge">
-            <strong>3+</strong>
-            <span>Years Of</span>
-            <span>Experience</span>
+            <strong>{about.badgeYears}</strong>
+            {about.badgeText.map((text, i) => (
+              <span key={i}>{text}</span>
+            ))}
           </div>
 
           {/* Decorative squares */}

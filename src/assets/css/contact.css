@@ -71,7 +71,7 @@
 
 
 .contact-breadcrumb a {
-    color: #00e676;
+    color: var(--accent);
 
     text-decoration: underline;
 
@@ -136,7 +136,7 @@
 
 
 .contact-info h2 span {
-    color: #00e676;
+    color: var(--accent);
 }
 
 
@@ -206,7 +206,7 @@
 
 
 .contact-detail a:hover {
-    color: #00e676;
+    color: var(--accent);
 }
 
 
@@ -215,7 +215,7 @@
 
     flex-shrink: 0;
 
-    color: #00e676;
+    color: var(--accent);
 
     font-size: 18px;
 
@@ -270,7 +270,7 @@
 
 
 .social-icons a:hover {
-    background: #00e676;
+    background: var(--accent);
 
     color: #111111;
 
@@ -372,7 +372,7 @@
 
 
 .input-wrapper input:focus {
-    border-color: #00e676;
+    border-color: var(--accent);
 
     background: #292929;
 }
@@ -436,7 +436,7 @@
 
 
 .contact-form textarea:focus {
-    border-color: #00e676;
+    border-color: var(--accent);
 
     background: #292929;
 }
@@ -465,7 +465,7 @@
 
     border-radius: 9px;
 
-    background: #00e676;
+    background: var(--accent);
 
     color: #111111;
 

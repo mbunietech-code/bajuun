@@ -1,3 +1,11 @@
+:root {
+  --accent: #00e676;
+  --accent-hover: #00c964;
+  --nav-accent: #2563eb;
+  --sidebar-bg: #21312c;
+  --danger: #ff6b6b;
+}
+
 * {
   margin: 0;
   padding: 0;

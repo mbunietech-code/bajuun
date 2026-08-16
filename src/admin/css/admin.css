@@ -29,7 +29,7 @@
   border: none;
   border-radius: 10px;
 
-  background: #18272b;
+  background: var(--sidebar-bg, #18272b);
   color: #ffffff;
 
   font-size: 20px;
@@ -135,7 +135,7 @@
 
   border-radius: 50%;
 
-  background: #00e676;
+  background: var(--accent);
 }
 
 .admin-navbar-profile {
@@ -160,7 +160,7 @@
   border: none;
   border-radius: 10px;
 
-  background: #ff6b6b;
+  background: var(--danger, #ff6b6b);
   color: #ffffff;
 
   font-size: 13px;
@@ -185,7 +185,7 @@
 
   border-radius: 50%;
 
-  background: #00e676;
+  background: var(--accent);
 
   color: #111111;
 
@@ -250,22 +250,44 @@
     flex-direction: column;
     align-items: flex-start;
 
-    padding: 16px 20px 16px 70px;
+    gap: 14px;
+
+    padding: 16px 16px 16px 70px;
+  }
+
+  .admin-navbar-heading h1 {
+    font-size: 20px;
   }
 
   .admin-navbar-right {
     width: 100%;
+
+    flex-wrap: wrap;
   }
 
   .admin-navbar-search {
-    flex: 1;
+    flex: 1 1 160px;
+    min-width: 140px;
+  }
+
+  .admin-navbar-search input {
+    width: 100%;
+    min-width: 0;
   }
 
   .admin-navbar-profile {
     display: none;
   }
 
+  .admin-navbar-logout span {
+    display: none;
+  }
+
+  .admin-navbar-logout {
+    padding: 10px 12px;
+  }
+
   .admin-content-area {
-    padding: 20px;
+    padding: 16px;
   }
 }

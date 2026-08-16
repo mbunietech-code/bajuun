@@ -19,7 +19,7 @@
     border: none;
     border-radius: 12px;
 
-    background: #00e676;
+    background: var(--accent);
     color: #111111;
 
     font-size: 22px;
@@ -28,7 +28,7 @@
     cursor: pointer;
     z-index: 999; /* Inahakikisha inakaa juu ya elements zote */
 
-    box-shadow: 0 4px 15px rgba(0, 230, 118, 0.3);
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--accent) 30%, transparent);
 
     transition: 
         transform 0.3s ease, 

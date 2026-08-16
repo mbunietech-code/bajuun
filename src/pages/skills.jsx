@@ -1,49 +1,9 @@
 import "../assets/css/skills.css";
+import { useContent } from "../admin/ContentContext.jsx";
 
 function Skills() {
-
-  const skills = [
-    {
-      name: "React",
-      level: "95%",
-      icon: "⚛"
-    },
-    {
-      name: "JavaScript",
-      level: "90%",
-      icon: "JS"
-    },
-    {
-      name: "Laravel",
-      level: "93%",
-      icon: "L"
-    },
-    {
-      name: "PHP",
-      level: "90%",
-      icon: "PHP"
-    },
-    {
-      name: "MySQL",
-      level: "86%",
-      icon: "◆"
-    },
-    {
-      name: "Flutter",
-      level: "82%",
-      icon: "F"
-    },
-    {
-      name: "Python",
-      level: "80%",
-      icon: "🐍"
-    },
-    {
-      name: "Git",
-      level: "94%",
-      icon: "◆"
-    }
-  ];
+  const { content } = useContent();
+  const skillsData = content.skills;
 
   return (
     <section className="skills" id="skills">
@@ -56,23 +16,21 @@ function Skills() {
         <div className="skills-content">
 
           <p className="skills-label">
-            My Skills
+            {skillsData.label}
           </p>
 
           <h2>
-            Let's Explore Popular
+            {skillsData.titlePrefix}
             <br />
-            <span>Skills & Experience</span>
+            <span>{skillsData.titleHighlight}</span>
           </h2>
 
           <p className="skills-description">
-            I build modern, responsive and scalable digital
-            solutions using modern technologies and clean
-            development practices.
+            {skillsData.description}
           </p>
 
           <a href="#about" className="skills-btn">
-            Learn More
+            {skillsData.button}
             <span>›</span>
           </a>
 
@@ -81,10 +39,10 @@ function Skills() {
         {/* RIGHT SKILLS */}
         <div className="skills-grid">
               {/*Background word? */}
-                <div className="hero-bg-text">BAJUUN</div> {/*Background word? */}
+                <div className="hero-bg-text">{skillsData.bgText}</div>
                
 
-          {skills.map((skill, index) => (
+          {skillsData.skills.map((skill, index) => (
 
             <div className="skill-card" key={index}>
 

@@ -20,7 +20,11 @@ function Resume() {
                 {/* LEFT SIDE */}
                 <div className="resume-symbol">
                     <div className="symbol-circle">
-                        <img src="/logo.jpeg" alt="logo" className="symbol-img" />
+                        <img
+                          src={resume.image || "/logo.jpeg"}
+                          alt="logo"
+                          className="symbol-img"
+                        />
                     </div>
                 </div>
 

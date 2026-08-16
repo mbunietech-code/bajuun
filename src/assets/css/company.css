@@ -227,13 +227,13 @@ background-size: 160px 160px;
 }
 
 .client-item:hover span {
-    color: #00e676;
+    color: var(--accent);
 }
 
 .client-item:hover .client-logo-box {
     background: #222222;
 
-    border-color: #00e676;
+    border-color: var(--accent);
 }
 
 .client-item:hover img {

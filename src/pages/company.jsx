@@ -1,22 +1,21 @@
 import "../assets/css/company.css";
 import bwmhsLogo from "../assets/image/bwmhs-logo.png";
 import mbunietechLogo from "../assets/image/mbunietech-logo.png";
+import { useContent } from "../admin/ContentContext.jsx";
 
 
 
 function Company() {
-  const clients = [
-    {
-      logo: bwmhsLogo,
-      name: "BWMHS",
-      fullName: "Benjamin William Mkapa High School",
-    },
-    {
-      logo: mbunietechLogo,
-      name: "MBUNIETECH",
-      fullName: "MBUNIETECH",
-    },
-  ];
+  const logos = {
+    BWMHS: bwmhsLogo,
+    MBUNIETECH: mbunietechLogo,
+  };
+
+  const { content } = useContent();
+  const clients = content.company.clients.map((client) => ({
+    ...client,
+    logo: logos[client.name] || bwmhsLogo,
+  }));
 
 
 

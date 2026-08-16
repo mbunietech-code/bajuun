@@ -45,7 +45,7 @@ function Hero() {
           <div className="image-glow"></div>
 
           <img
-            src={heroImage}
+            src={hero.image || heroImage}
             alt="Full Stack Developer"
           />
 

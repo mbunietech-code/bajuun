@@ -1,38 +1,9 @@
 import "../assets/css/services.css";
+import { useContent } from "../admin/ContentContext.jsx";
 
 function Services() {
-    const services = [
-        {
-            number: "01.",
-            title: "Website Development",
-            description: "Modern, responsive and high-performance websites."
-        },
-        {
-            number: "02.",
-            title: "Web Application Development",
-            description: "Scalable web applications built with modern technologies."
-        },
-        {
-            number: "03.",
-            title: "Mobile Application Development",
-            description: "Beautiful and functional mobile applications."
-        },
-        {
-            number: "04.",
-            title: "UI/UX Design",
-            description: "Clean and user-friendly digital experiences."
-        },
-        {
-            number: "05.",
-            title: "System Development",
-            description: "Custom business systems designed for your workflow."
-        },
-        {
-            number: "06.",
-            title: "API & Database Development",
-            description: "Secure APIs and reliable database solutions."
-        }
-    ];
+    const { content } = useContent();
+    const servicesData = content.services;
 
     return (
 
@@ -46,13 +17,13 @@ function Services() {
                 <div className="services-header">
 
                     <p className="services-label">
-                        Popular Services
+                        {servicesData.label}
                     </p>
 
                     <h2>
-                        My <span>Special Service</span> For your
+                        {servicesData.titlePrefix} <span>{servicesData.titleHighlight}</span>
                         <br />
-                        Business Development
+                        {servicesData.titleSuffix}
                     </h2>
 
                 </div>
@@ -60,7 +31,7 @@ function Services() {
                 {/* SERVICES */}
                 <div className="services-grid">
 
-                    {services.map((service, index) => (
+                    {servicesData.services.map((service, index) => (
                         <div className="service-card" key={index}>
 
                             <div className="service-number">

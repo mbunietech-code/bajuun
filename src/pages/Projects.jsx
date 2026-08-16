@@ -6,45 +6,16 @@ import portfolio from "../assets/image/portfolio.jpg";
 import schoolSystem from "../assets/image/school-system.jpg";
 import graphics from "../assets/image/graphics.jpg";
 import branding from "../assets/image/branding.jpg";
+import { useContent } from "../admin/ContentContext.jsx";
 
-const projects = [
-  {
-    id: 1,
-    category: "Mobile Apps",
-    title: "MuJuice Mobile Application",
-    image: mujuice,
-  },
-  {
-    id: 2,
-    category: "Development",
-    title: "MBUNIETECH Business Platform",
-    image: mbunietech,
-  },
-  {
-    id: 3,
-    category: "Design",
-    title: "Modern Portfolio Website",
-    image: portfolio,
-  },
-  {
-    id: 4,
-    category: "Development",
-    title: "School Management System",
-    image: schoolSystem,
-  },
-  {
-    id: 5,
-    category: "Design",
-    title: "Creative Graphics Design",
-    image: graphics,
-  },
-  {
-    id: 6,
-    category: "Branding",
-    title: "Digital Brand Identity",
-    image: branding,
-  },
-];
+const projectImages = {
+  1: mujuice,
+  2: mbunietech,
+  3: portfolio,
+  4: schoolSystem,
+  5: graphics,
+  6: branding,
+};
 
 const categories = [
   "Show All",
@@ -58,6 +29,15 @@ const categories = [
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState("Show All");
+  const { content } = useContent();
+  const projects = content.projects.projects.map((p, index) => ({
+    ...p,
+    image:
+      p.image ||
+      projectImages[p.id] ||
+      projectImages[index + 1] ||
+      mujuice,
+  }));
 
   const filteredProjects =
     activeCategory === "Show All"
@@ -78,12 +58,12 @@ export default function Projects() {
 
         {/* PAGE HEADER */}
         <div className="projects-header">
-          <h1>Project Grid View</h1>
+          <h1>{content.projects.pageTitle}</h1>
 
           <div className="projects-breadcrumb">
             <span>Home</span>
             <span className="breadcrumb-dot">•</span>
-            <span className="active">Project Grid View</span>
+            <span className="active">{content.projects.pageTitle}</span>
           </div>
         </div>
 

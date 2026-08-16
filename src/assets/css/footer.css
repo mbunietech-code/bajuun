@@ -61,7 +61,7 @@
 
 
 .footer-logo:hover {
-    color: #00e676;
+    color: var(--accent);
 }
 
 
@@ -129,7 +129,7 @@
 
 
 .footer-nav a:hover {
-    color: #00e676;
+    color: var(--accent);
 }
 
 
@@ -166,7 +166,7 @@
 
 
 .email-icon {
-    color: #00e676;
+    color: var(--accent);
 
     font-size: 17px;
 }
@@ -209,7 +209,7 @@
 
     border-radius: 12px;
 
-    background: #00e676;
+    background: var(--accent);
 
     color: #111111;
 
@@ -257,7 +257,7 @@
 .contact-icon {
     flex-shrink: 0;
 
-    color: #00e676;
+    color: var(--accent);
 
     font-size: 18px;
 
@@ -338,7 +338,7 @@
 
 
 .social-links a:hover {
-    color: #00e676;
+    color: var(--accent);
 }
 
 /* =========================================================

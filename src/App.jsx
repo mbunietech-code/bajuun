@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Nav from './pages/nav.jsx';
 import Hero from './pages/hero.jsx';
 import Resume from './pages/resume.jsx';
@@ -11,7 +11,20 @@ import Back_top from "./pages/back_top.jsx";
 import About from "./pages/about.jsx";
 import Projects from "./pages/Projects.jsx";
 import ServiceDetails from "./pages/service_details.jsx";
+import VisitTracker from "./components/VisitTracker.jsx";
 import AdminLayout from "./admin/AdminLayout.jsx";
+import Dashboard from "./admin/dashboard.jsx";
+import AdminHome from "./admin/pages/Home.jsx";
+import AdminService from "./admin/pages/Service.jsx";
+import AdminProjects from "./admin/pages/Projects.jsx";
+import AdminAbout from "./admin/pages/About.jsx";
+import AdminContact from "./admin/pages/Contact.jsx";
+import AdminMessages from "./admin/pages/Messages.jsx";
+import AdminClients from "./admin/pages/Clients.jsx";
+import AdminWebsiteStatus from "./admin/pages/WebsiteStatus.jsx";
+import AdminColours from "./admin/pages/Colours.jsx";
+import AdminLogs from "./admin/pages/Logs.jsx";
+import AdminSettings from "./admin/pages/Settings.jsx";
 
 function Home() {
   return (
@@ -29,12 +42,30 @@ function App() {
   return (
     <>
       <Routes>
-        <Route path="/admin/dashboard" element={<AdminLayout />} />
+        <Route
+          path="/admin"
+          element={<AdminLayout />}
+        >
+          <Route index element={<Navigate to="/admin/dashboard" replace />} />
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="home" element={<AdminHome />} />
+          <Route path="service" element={<AdminService />} />
+          <Route path="projects" element={<AdminProjects />} />
+          <Route path="about" element={<AdminAbout />} />
+          <Route path="contact" element={<AdminContact />} />
+          <Route path="messages" element={<AdminMessages />} />
+          <Route path="clients" element={<AdminClients />} />
+          <Route path="website-status" element={<AdminWebsiteStatus />} />
+          <Route path="colours" element={<AdminColours />} />
+          <Route path="logs" element={<AdminLogs />} />
+          <Route path="settings" element={<AdminSettings />} />
+        </Route>
 
         <Route
           path="/"
           element={
             <>
+              <VisitTracker />
               <Nav />
               <Home />
               <Back_top />
@@ -47,6 +78,7 @@ function App() {
           path="/about"
           element={
             <>
+              <VisitTracker />
               <Nav />
               <About />
               <Back_top />
@@ -59,6 +91,7 @@ function App() {
           path="/service"
           element={
             <>
+              <VisitTracker />
               <Nav />
               <ServiceDetails />
               <Back_top />
@@ -71,6 +104,7 @@ function App() {
           path="/projects"
           element={
             <>
+              <VisitTracker />
               <Nav />
               <Projects />
               <Back_top />
@@ -83,6 +117,7 @@ function App() {
           path="/contact"
           element={
             <>
+              <VisitTracker />
               <Nav />
               <Contact />
               <Back_top />

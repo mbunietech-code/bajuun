@@ -64,7 +64,7 @@
 }
 
 .projects-breadcrumb .active {
-  color: #00e676;
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -111,7 +111,7 @@
 }
 
 .filter-btn.active {
-  color: #00e676;
+  color: var(--accent);
 }
 
 .filter-btn.active::after {
@@ -125,7 +125,7 @@
   width: 27px;
   height: 2px;
 
-  background: #00e676;
+  background: var(--accent);
 }
 
 
@@ -220,7 +220,7 @@
 
   border-radius: 50%;
 
-  background: #00e676;
+  background: var(--accent);
   color: #111111;
 
   text-decoration: none;
@@ -257,7 +257,7 @@
 
   margin-bottom: 14px;
 
-  color: #00e676;
+  color: var(--accent);
 
   font-size: 14px;
   font-weight: 400;
@@ -303,7 +303,7 @@
   border: none;
   border-radius: 30px;
 
-  background: #00e676;
+  background: var(--accent);
   color: #111111;
 
   font-size: 15px;

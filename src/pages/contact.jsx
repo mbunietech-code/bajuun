@@ -1,6 +1,39 @@
+import { useState } from "react";
 import "../assets/css/contact.css";
+import { useContent } from "../admin/ContentContext.jsx";
 
-function contact() {
+function Contact() {
+  const { content, addMessage } = useContent();
+  const c = content.contact;
+
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: "",
+  });
+  const [sent, setSent] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    addMessage({
+      ...form,
+      date: new Date().toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      }),
+    });
+    setSent(true);
+    setForm({ name: "", email: "", phone: "", subject: "", message: "" });
+    setTimeout(() => setSent(false), 3000);
+  };
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.id]: e.target.value });
+  };
+
   return (
     <section className="contact-section" id="contact">
     {/* Background lines */}
@@ -12,13 +45,13 @@ function contact() {
                
       {/* PAGE TITLE */}
       <div className="contact-header">
-        <h1>Contact Us</h1>
+        <h1>{c.pageTitle}</h1>
 
         <div className="contact-breadcrumb">
           <a href="/">Home </a>
           <span>•</span>
 
-          <span>Contact Us</span>
+          <span>{c.pageTitle}</span>
           
         </div>
       </div>
@@ -31,49 +64,48 @@ function contact() {
         <div className="contact-info">
 
           <span className="contact-small-title">
-            Get In Touch
+            {c.smallTitle}
           </span>
 
           <h2>
-            Let’s Talk For your
+            {c.titlePrefix}
             <br />
-            <span>Next Projects</span>
+            <span>{c.titleHighlight}</span>
           </h2>
 
           <p>
-            Let’s work together to build modern, scalable
-            and user-friendly digital solutions.
+            {c.description}
           </p>
 
 
           {/* OFFICE */}
           <div className="contact-block">
 
-            <h3>Main Office</h3>
+            <h3>{c.officeHeading}</h3>
 
             <div className="contact-detail">
               <span className="contact-icon">⌖</span>
 
               <p>
-                Dar es Salaam,
+                {c.address[0]}
                 <br />
-                Tanzania
+                {c.address[1]}
               </p>
             </div>
 
             <div className="contact-detail">
               <span className="contact-icon">✉</span>
 
-              <a href="mailto:amiri@example.com">
-                amiri@example.com
+              <a href={`mailto:${c.email}`}>
+                {c.email}
               </a>
             </div>
 
             <div className="contact-detail">
               <span className="contact-icon">☎</span>
 
-              <a href="tel:+255700000000">
-                +255 700 000 000
+              <a href={`tel:${c.phone}`}>
+                {c.phone}
               </a>
             </div>
 
@@ -83,7 +115,7 @@ function contact() {
           {/* SOCIAL MEDIA */}
           <div className="follow-me">
 
-            <h3>Follow Me</h3>
+            <h3>{c.followHeading}</h3>
 
             <div className="social-icons">
 
@@ -113,7 +145,7 @@ function contact() {
         {/* RIGHT SIDE FORM */}
         <div className="contact-form">
 
-          <form>
+          <form onSubmit={handleSubmit}>
 
             <div className="form-row">
 
@@ -127,7 +159,10 @@ function contact() {
                   <input
                     type="text"
                     id="name"
-                    placeholder="Your Full Name"
+                    placeholder={c.namePlaceholder}
+                    value={form.name}
+                    onChange={handleChange}
+                    required
                   />
 
                   <span>♙</span>
@@ -146,7 +181,10 @@ function contact() {
                   <input
                     type="email"
                     id="email"
-                    placeholder="your@email.com"
+                    placeholder={c.emailPlaceholder}
+                    value={form.email}
+                    onChange={handleChange}
+                    required
                   />
 
                   <span>✉</span>
@@ -169,7 +207,9 @@ function contact() {
                   <input
                     type="tel"
                     id="phone"
-                    placeholder="+255 700 000 000"
+                    placeholder={c.phonePlaceholder}
+                    value={form.phone}
+                    onChange={handleChange}
                   />
 
                   <span>☎</span>
@@ -188,7 +228,9 @@ function contact() {
                   <input
                     type="text"
                     id="subject"
-                    placeholder="Project Subject"
+                    placeholder={c.subjectPlaceholder}
+                    value={form.subject}
+                    onChange={handleChange}
                   />
 
                   <span> T </span>
@@ -208,8 +250,11 @@ function contact() {
 
               <textarea
                 id="message"
-                placeholder="Write your message..."
+                placeholder={c.messagePlaceholder}
                 rows="5"
+                value={form.message}
+                onChange={handleChange}
+                required
               ></textarea>
 
             </div>
@@ -220,7 +265,7 @@ function contact() {
               type="submit"
               className="contact-submit"
             >
-              <span>Send Us Message</span>
+              <span>{sent ? "Sent ✓" : c.formHeading}</span>
               <strong>→</strong>
             </button>
 
@@ -234,4 +279,4 @@ function contact() {
   );
 }
 
-export default contact;
+export default Contact;

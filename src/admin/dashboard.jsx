@@ -94,53 +94,6 @@ const Dashboard = () => {
   return (
     <div className="dashboard-page">
 
-      {/* =================================
-          TOP HEADER
-      ================================= */}
-      <header className="dashboard-header">
-
-        <div className="dashboard-heading">
-          <h1>Dashboard</h1>
-          <p>
-            Welcome back! Here's what's happening
-            with your portfolio today.
-          </p>
-        </div>
-
-        <div className="dashboard-header-right">
-
-          {/* Search */}
-          <div className="dashboard-search">
-            <Search size={18} />
-
-            <input
-              type="text"
-              placeholder="Search..."
-            />
-          </div>
-
-          {/* Notification */}
-          <button className="dashboard-notification">
-            <Bell size={19} />
-            <span className="notification-dot"></span>
-          </button>
-
-          {/* Profile */}
-          <div className="dashboard-profile">
-
-            <div className="profile-avatar">
-              A
-            </div>
-
-            <div className="profile-info">
-              <strong>Amiri Bajuun</strong>
-              <span>Administrator</span>
-            </div>
-
-          </div>
-
-        </div>
-      </header>
 
 
       {/* =================================

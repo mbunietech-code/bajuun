@@ -109,7 +109,7 @@
 }
 
 .hero-content h1 span {
-  color: #00e676;
+  color: var(--accent);
 }
 
 /* =========================
@@ -122,7 +122,7 @@
   margin-top: 35px;
   padding-left: 18px;
 
-  border-left: 3px solid #00e676;
+  border-left: 3px solid var(--accent);
 
   color: #dddddd;
 
@@ -140,7 +140,7 @@
 
   margin-top: 35px;
 
-  background: #00e676;
+  background: var(--accent);
   color: #ffffff;
 
   text-decoration: none;
@@ -202,7 +202,7 @@
 
   border-radius: 50%;
 
-  background: rgba(0, 230, 118, 0.08);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
 
   filter: blur(80px);
 
@@ -254,17 +254,17 @@
   align-items: center;
   justify-content: center;
 
-  border: 1px solid #00e676;
+  border: 1px solid var(--accent);
   border-radius: 50%;
 
-  color: #00e676;
+  color: var(--accent);
 
   font-size: 10px;
   font-weight: 700;
 }
 
 .indicator.active {
-  background: #00e676;
+  background: var(--accent);
   color: #080b0a;
 }
 

@@ -13,7 +13,7 @@
   display: flex;
   flex-direction: column;
 
-  background: #21312c;
+  background: var(--sidebar-bg, #21312c);
   color: #ffffff;
 
   border-right: 1px solid rgba(255, 255, 255, 0.06);
@@ -145,6 +145,8 @@
 
   font-family: inherit;
   font-size: 13px;
+
+  text-decoration: none;
 
   cursor: pointer;
 
@@ -340,12 +342,12 @@
 }
 
 .logout-item {
-  color: #ff6b6b;
+  color: var(--danger, #ff6b6b);
 }
 
 .logout-item:hover {
   color: #ffffff;
-  background: rgba(255, 107, 107, 0.2);
+  background: color-mix(in srgb, var(--danger, #ff6b6b) 20%, transparent);
 }
 
 

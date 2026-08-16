@@ -1,7 +1,8 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Search, Bell, LogOut } from "lucide-react";
 
-const AdminNavbar = ({ pageTitle, onLogout }) => {
+const AdminNavbar = ({ pageTitle }) => {
   return (
     <header className="admin-navbar">
       <div className="admin-navbar-heading">
@@ -28,14 +29,10 @@ const AdminNavbar = ({ pageTitle, onLogout }) => {
           </div>
         </div>
 
-        <button
-          className="admin-navbar-logout"
-          type="button"
-          onClick={onLogout}
-        >
+        <Link className="admin-navbar-logout" to="/">
           <LogOut size={17} />
           <span>Logout</span>
-        </button>
+        </Link>
       </div>
     </header>
   );

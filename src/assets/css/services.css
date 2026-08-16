@@ -59,7 +59,7 @@
 }
 
 .services-header h2 span {
-    color: #00e676;
+    color: var(--accent);
 }
 
 /* =========================

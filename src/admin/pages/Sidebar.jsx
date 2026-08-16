@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   LayoutDashboard,
   House,
@@ -13,33 +14,46 @@ import {
   LogOut,
   ChevronRight,
   X,
+  Palette,
+  ScrollText,
 } from "lucide-react";
 
-const Sidebar = ({ activePage = "Dashboard", onNavigate, mobileOpen, onClose }) => {
+const Sidebar = ({ activePage = "Dashboard", mobileOpen, onClose }) => {
   const menuItems = [
     {
       label: "Dashboard",
       icon: LayoutDashboard,
+      to: "/admin/dashboard",
     },
     {
       label: "Home",
       icon: House,
+      to: "/admin/home",
     },
     {
       label: "Service",
       icon: Wrench,
+      to: "/admin/service",
     },
     {
       label: "Projects",
       icon: BriefcaseBusiness,
+      to: "/admin/projects",
     },
     {
       label: "About",
       icon: User,
+      to: "/admin/about",
     },
     {
       label: "Contact",
       icon: Phone,
+      to: "/admin/contact",
+    },
+    {
+      label: "Colours",
+      icon: Palette,
+      to: "/admin/colours",
     },
   ];
 
@@ -47,26 +61,29 @@ const Sidebar = ({ activePage = "Dashboard", onNavigate, mobileOpen, onClose }) 
     {
       label: "Messages",
       icon: MessageSquare,
+      to: "/admin/messages",
     },
     {
       label: "Clients",
       icon: Users,
+      to: "/admin/clients",
     },
     {
       label: "Website Status",
       icon: Activity,
+      to: "/admin/website-status",
+    },
+    {
+      label: "Activity Logs",
+      icon: ScrollText,
+      to: "/admin/logs",
     },
     {
       label: "Settings",
       icon: Settings,
+      to: "/admin/settings",
     },
   ];
-
-  const handleNavigation = (label) => {
-    if (onNavigate) {
-      onNavigate(label);
-    }
-  };
 
   return (
     <>
@@ -113,12 +130,13 @@ const Sidebar = ({ activePage = "Dashboard", onNavigate, mobileOpen, onClose }) 
                 const active = activePage === item.label;
 
                 return (
-                  <button
+                  <Link
+                    to={item.to}
                     key={item.label}
                     className={`sidebar-item ${
                       active ? "active" : ""
                     }`}
-                    onClick={() => handleNavigation(item.label)}
+                    onClick={onClose}
                   >
                     <span className="sidebar-icon">
                       <Icon size={18} strokeWidth={2} />
@@ -134,7 +152,7 @@ const Sidebar = ({ activePage = "Dashboard", onNavigate, mobileOpen, onClose }) 
                         size={15}
                       />
                     )}
-                  </button>
+                  </Link>
                 );
               })}
             </div>
@@ -152,12 +170,13 @@ const Sidebar = ({ activePage = "Dashboard", onNavigate, mobileOpen, onClose }) 
                 const active = activePage === item.label;
 
                 return (
-                  <button
+                  <Link
+                    to={item.to}
                     key={item.label}
                     className={`sidebar-item ${
                       active ? "active" : ""
                     }`}
-                    onClick={() => handleNavigation(item.label)}
+                    onClick={onClose}
                   >
                     <span className="sidebar-icon">
                       <Icon size={18} strokeWidth={2} />
@@ -173,7 +192,7 @@ const Sidebar = ({ activePage = "Dashboard", onNavigate, mobileOpen, onClose }) 
                         size={15}
                       />
                     )}
-                  </button>
+                  </Link>
                 );
               })}
             </div>
@@ -190,13 +209,13 @@ const Sidebar = ({ activePage = "Dashboard", onNavigate, mobileOpen, onClose }) 
 
           
 
-            <button
+            <Link
+              to="/"
               className="sidebar-footer-item logout-item"
-              onClick={() => handleNavigation("Logout")}
             >
               <LogOut size={17} />
               <span>Logout</span>
-            </button>
+            </Link>
 
           </div>
         </div>

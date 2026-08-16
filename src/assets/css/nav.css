@@ -31,7 +31,7 @@
 }
 
 .logo span {
-  color: #2563eb;
+  color: var(--nav-accent);
 }
 
 /* LINKS */
@@ -50,7 +50,7 @@
 }
 
 .nav-links a:hover {
-  color: #2563eb;
+  color: var(--nav-accent);
 }
 
 /* MENU BUTTON */

@@ -1,0 +1,270 @@
+/* =========================================
+   ACTIVITY LOGS
+========================================= */
+
+.logs-page {
+  min-height: 60vh;
+}
+
+.logs-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  margin-bottom: 22px;
+}
+
+.logs-summary h2 {
+  margin: 0 0 6px;
+
+  font-size: 22px;
+  font-weight: 700;
+
+  color: #172126;
+}
+
+.logs-summary p {
+  margin: 0;
+
+  color: #7c898d;
+
+  font-size: 14px;
+}
+
+.logs-clear {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 10px 16px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: var(--danger, #ff6b6b);
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.logs-clear:hover {
+  background: #e05252;
+}
+
+.logs-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 16px;
+
+  margin-bottom: 22px;
+}
+
+.logs-stat {
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  background: #ffffff;
+
+  border: 1px solid #eef0f1;
+  border-radius: 12px;
+}
+
+.logs-stat strong {
+  font-size: 22px;
+  font-weight: 800;
+
+  color: var(--accent, #00e676);
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logs-stat span {
+  font-size: 12px;
+
+  color: #7c898d;
+}
+
+.logs-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+
+  gap: 16px;
+}
+
+.logs-devices,
+.logs-list {
+  padding: 22px;
+
+  background: #ffffff;
+
+  border: 1px solid #eef0f1;
+  border-radius: 12px;
+}
+
+.logs-devices h3,
+.logs-list h3 {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  margin: 0 0 16px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  color: #172126;
+}
+
+.logs-empty {
+  padding: 30px 0;
+
+  text-align: center;
+
+  color: #7c898d;
+
+  font-size: 13px;
+}
+
+.logs-device-list,
+.logs-timeline {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  max-height: 460px;
+
+  overflow-y: auto;
+
+  padding-right: 6px;
+}
+
+.logs-device {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 12px;
+
+  background: #f5f7f8;
+
+  border-radius: 10px;
+}
+
+.logs-device-icon,
+.logs-entry-icon {
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: color-mix(in srgb, var(--accent, #00e676) 15%, transparent);
+
+  color: var(--accent, #00e676);
+}
+
+.logs-device-info,
+.logs-entry-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.logs-device-info strong,
+.logs-entry-info strong {
+  font-size: 13px;
+
+  color: #172126;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logs-device-info span,
+.logs-entry-info span {
+  font-size: 12px;
+
+  color: #7c898d;
+}
+
+.logs-device-info .logs-device-id {
+  font-family: monospace;
+
+  font-size: 11px;
+}
+
+.logs-entry {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  padding-bottom: 12px;
+
+  border-bottom: 1px dashed #eef0f1;
+}
+
+.logs-entry:last-child {
+  border-bottom: none;
+
+  padding-bottom: 0;
+}
+
+.logs-entry-info code {
+  padding: 1px 5px;
+
+  border-radius: 4px;
+
+  background: #f5f7f8;
+
+  font-size: 12px;
+}
+
+.logs-entry-time {
+  font-family: monospace;
+
+  font-size: 11px;
+}
+
+@media (max-width: 768px) {
+  .logs-summary {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .logs-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .logs-columns {
+    grid-template-columns: 1fr;
+  }
+}
