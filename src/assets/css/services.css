@@ -1,0 +1,242 @@
+/* =========================
+   SERVICES
+========================= */
+
+.services {
+    position: relative;
+
+    width: 100%;
+    min-height: 750px;
+
+    padding: 110px 8%;
+
+    background: #21312c;
+    color: #0e0c0c;
+
+    overflow: hidden;
+}
+
+
+
+/* Container */
+
+.services-container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 1100px;
+
+    margin: auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.services-header {
+    text-align: center;
+
+    margin-bottom: 60px;
+}
+
+.services-label {
+    margin-bottom: 20px;
+
+    color: #a7a1a1;
+
+    font-size: 14px;
+}
+
+.services-header h2 {
+    margin: 0;
+
+    font-size: 44px;
+
+    line-height: 1.15;
+
+    font-weight: 400;
+}
+
+.services-header h2 span {
+    color: #00e676;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.services-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 25px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.service-card {
+    min-height: 118px;
+
+    display: grid;
+
+    grid-template-columns: 65px 1fr 50px;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 25px 30px;
+
+    background: #eeeeee;
+
+    border: 1px solid #cebbbb;
+
+    border-radius: 13px;
+
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    border-color: #b8ff00;
+
+    transform: translateY(-4px);
+
+    background: #c79191;
+}
+
+/* Number */
+
+.service-number {
+    align-self: start;
+
+    padding-top: 5px;
+
+    font-size: 20px;
+
+    color: #0a0707;
+}
+
+/* Information */
+
+.service-info h3 {
+    margin: 0 0 10px;
+
+    font-size: 20px;
+
+    font-weight: 500;
+}
+
+.service-info p {
+    margin: 0;
+
+    color: #030202;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+/* Arrow */
+
+.service-arrow {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #111111;
+
+    border: 1px solid #080707;
+
+    color: #faf0f0;
+
+    text-decoration: none;
+
+    font-size: 20px;
+
+    transition: all 0.3s ease;
+}
+
+.service-card:hover .service-arrow {
+    background: #b8ff00;
+
+    border-color: #b8ff00;
+
+    color: #afa5a5;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .services {
+        padding: 90px 6%;
+    }
+
+    .services-header h2 {
+        font-size: 38px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .services {
+        padding: 70px 5%;
+    }
+
+    .services-header {
+        margin-bottom: 40px;
+    }
+
+    .services-header h2 {
+        font-size: 32px;
+    }
+
+    .services-grid {
+        gap: 15px;
+    }
+
+    .service-card {
+        grid-template-columns: 45px 1fr 42px;
+
+        padding: 20px;
+
+        min-height: 105px;
+    }
+
+    .service-number {
+        font-size: 17px;
+    }
+
+    .service-info h3 {
+        font-size: 17px;
+    }
+
+    .service-info p {
+        font-size: 13px;
+    }
+
+    .service-arrow {
+        width: 38px;
+        height: 38px;
+    }
+}

@@ -1,0 +1,842 @@
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+    position: relative;
+
+    width: 100%;
+
+    background: #21312c;
+
+    color: #ffffff;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   CLIENT MARQUEE
+========================================================= */
+
+.client-marquee {
+    position: relative;
+
+    width: 100%;
+
+    padding: 55px 0;
+
+    overflow: hidden;
+
+    background: #21312c;
+
+    border-top: 1px solid #21312c;
+    border-bottom: 1px solid #21312c;
+
+    white-space: nowrap;
+}
+
+
+/* Background grid */
+
+.client-marquee::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            #21312c,
+            transparent 1px
+        ),
+        linear-gradient(
+            #21312c,
+            transparent 1px
+        );
+
+    background-size: 165px 165px;
+
+    pointer-events: none;
+}
+
+
+/* Left fade */
+
+.client-marquee::after {
+    content: "";
+
+    position: absolute;
+
+    z-index: 5;
+
+    top: 0;
+    left: 0;
+
+    width: 180px;
+    height: 100%;
+
+    background: linear-gradient(
+        to right,
+        #21312c,
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+
+/* Right fade */
+
+.client-marquee .client-track::after {
+    content: "";
+
+    position: fixed;
+
+    right: 0;
+
+    width: 180px;
+}
+
+
+/* =========================================================
+   MOVING TRACK
+========================================================= */
+
+.client-track {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    width: max-content;
+
+    gap: 110px;
+
+    animation: clientMarquee 25s linear infinite;
+
+    will-change: transform;
+}
+
+
+/* Pause animation */
+
+.client-marquee:hover .client-track {
+    animation-play-state: paused;
+}
+
+
+/* =========================================================
+   CLIENT ITEM
+========================================================= */
+
+.client-item {
+    min-width: 260px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    color: #555555;
+
+    cursor: default;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* =========================================================
+   CLIENT LOGO BOX
+========================================================= */
+
+.client-logo-box {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #1d1d1d;
+
+    border: 1px solid #333333;
+
+    overflow: hidden;
+
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+
+/* Logo */
+
+.client-logo-box img {
+    width: 44px;
+    height: 44px;
+
+    object-fit: contain;
+
+    filter: grayscale(1);
+
+    opacity: 0.55;
+
+    transition:
+        filter 0.3s ease,
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* Client name */
+
+.client-item span {
+    font-size: 20px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    color: #555555;
+
+    transition: color 0.3s ease;
+}
+
+
+/* =========================================================
+   CLIENT HOVER
+========================================================= */
+
+.client-item:hover {
+    transform: translateY(-4px);
+}
+
+.client-item:hover span {
+    color: #b8ff00;
+}
+
+.client-item:hover .client-logo-box {
+    background: #222222;
+
+    border-color: #b8ff00;
+}
+
+.client-item:hover img {
+    filter: grayscale(0);
+
+    opacity: 1;
+
+    transform: scale(1.05);
+}
+
+
+/* =========================================================
+   MARQUEE ANIMATION
+========================================================= */
+
+@keyframes clientMarquee {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* =========================================================
+   MAIN FOOTER
+========================================================= */
+
+.footer-main {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 1150px;
+
+    min-height: 360px;
+
+    margin: 0 auto;
+
+    padding: 80px 0;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        2fr
+        1fr;
+
+    gap: 70px;
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.footer-brand {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+}
+
+
+.footer-logo {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 30px;
+
+    font-weight: 600;
+
+    transition: color 0.3s ease;
+}
+
+
+.footer-logo:hover {
+    color: #b8ff00;
+}
+
+
+.logo-symbol {
+    color: #b8ff00;
+
+    font-size: 38px;
+
+    line-height: 1;
+}
+
+
+.footer-brand p {
+    max-width: 280px;
+
+    margin: 25px 0 0;
+
+    color: #777777;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   FOOTER HEADINGS
+========================================================= */
+
+.footer-links h3,
+.footer-contact h3 {
+    margin: 0 0 28px;
+
+    color: #ffffff;
+
+    font-size: 16px;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   FOOTER NAV
+========================================================= */
+
+.footer-nav {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 28px;
+}
+
+
+.footer-nav a {
+    color: #777777;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition: color 0.3s ease;
+}
+
+
+.footer-nav a:hover {
+    color: #b8ff00;
+}
+
+
+/* =========================================================
+   NEWSLETTER
+========================================================= */
+
+.newsletter {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-top: 50px;
+}
+
+
+/* Email input */
+
+.email-input {
+    width: 250px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #444444;
+}
+
+
+.email-icon {
+    color: #b8ff00;
+
+    font-size: 17px;
+}
+
+
+.email-input input {
+    width: 100%;
+
+    padding: 0;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-size: 14px;
+}
+
+
+.email-input input::placeholder {
+    color: #666666;
+}
+
+
+/* Signup button */
+
+.newsletter button {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #b8ff00;
+
+    color: #111111;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+
+.newsletter button:hover {
+    background: #caff33;
+
+    transform: translateY(-3px);
+}
+
+
+.newsletter button span {
+    font-size: 20px;
+
+    line-height: 1;
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.contact-item {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+.contact-icon {
+    flex-shrink: 0;
+
+    color: #b8ff00;
+
+    font-size: 18px;
+
+    line-height: 1.5;
+}
+
+
+.contact-item p {
+    margin: 0;
+
+    color: #888888;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   FOOTER BOTTOM
+========================================================= */
+
+.footer-bottom {
+    position: relative;
+
+    min-height: 80px;
+
+    padding: 0 8%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    background: #111111;
+
+    border-top: 1px solid #222222;
+}
+
+
+.copyright {
+    margin: 0;
+
+    color: #dddddd;
+
+    font-size: 13px;
+}
+
+
+.copyright span {
+    color: #b8ff00;
+}
+
+
+/* =========================================================
+   SOCIAL LINKS
+========================================================= */
+
+.social-links {
+    display: flex;
+
+    align-items: center;
+
+    gap: 32px;
+}
+
+
+.social-links a {
+    color: #777777;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition: color 0.3s ease;
+}
+
+
+.social-links a:hover {
+    color: #b8ff00;
+}
+
+
+/* =========================================================
+   BACK TO TOP
+========================================================= */
+
+.back-top {
+    position: absolute;
+
+    left: 50%;
+
+    top: -27px;
+
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #b8ff00;
+
+    color: #111111;
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transform: translateX(-50%);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+
+.back-top:hover {
+    background: #caff33;
+
+    transform:
+        translateX(-50%)
+        translateY(-5px);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .footer-main {
+        padding: 70px 6%;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 55px;
+    }
+
+
+    .footer-brand {
+        grid-column: span 2;
+    }
+
+
+    .footer-brand p {
+        max-width: 500px;
+    }
+
+
+    .client-track {
+        gap: 80px;
+    }
+
+
+    .client-item {
+        min-width: 230px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    /* Client marquee */
+
+    .client-marquee {
+        padding: 40px 0;
+    }
+
+
+    .client-track {
+        gap: 60px;
+
+        animation-duration: 20s;
+    }
+
+
+    .client-item {
+        min-width: 200px;
+
+        gap: 12px;
+    }
+
+
+    .client-logo-box {
+        width: 50px;
+        height: 50px;
+
+        border-radius: 10px;
+    }
+
+
+    .client-logo-box img {
+        width: 36px;
+        height: 36px;
+    }
+
+
+    .client-item span {
+        font-size: 16px;
+    }
+
+
+    /* Main footer */
+
+    .footer-main {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+
+        padding: 65px 5%;
+    }
+
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+
+    /* Newsletter */
+
+    .newsletter {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+    }
+
+
+    .email-input {
+        width: 100%;
+    }
+
+
+    /* Bottom */
+
+    .footer-bottom {
+        min-height: 170px;
+
+        padding: 35px 5%;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        gap: 25px;
+
+        text-align: center;
+    }
+
+
+    .social-links {
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 18px;
+    }
+
+
+    .back-top {
+        top: -25px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .client-track {
+        gap: 45px;
+
+        animation-duration: 18s;
+    }
+
+
+    .client-item {
+        min-width: 180px;
+    }
+
+
+    .client-item span {
+        font-size: 14px;
+    }
+
+
+    .footer-logo {
+        font-size: 27px;
+    }
+
+
+    .logo-symbol {
+        font-size: 34px;
+    }
+
+
+    .footer-nav {
+        gap: 18px;
+    }
+
+}
