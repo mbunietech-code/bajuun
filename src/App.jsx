@@ -25,6 +25,8 @@ import AdminWebsiteStatus from "./admin/pages/WebsiteStatus.jsx";
 import AdminColours from "./admin/pages/Colours.jsx";
 import AdminLogs from "./admin/pages/Logs.jsx";
 import AdminSettings from "./admin/pages/Settings.jsx";
+import Login from "./admin/pages/login.jsx";
+import ProtectedRoute from "./admin/ProtectedRoute.jsx";
 
 function Home() {
   return (
@@ -42,24 +44,29 @@ function App() {
   return (
     <>
       <Routes>
-        <Route
-          path="/admin"
-          element={<AdminLayout />}
-        >
-          <Route index element={<Navigate to="/admin/dashboard" replace />} />
-          <Route path="dashboard" element={<Dashboard />} />
-          <Route path="home" element={<AdminHome />} />
-          <Route path="service" element={<AdminService />} />
-          <Route path="projects" element={<AdminProjects />} />
-          <Route path="about" element={<AdminAbout />} />
-          <Route path="contact" element={<AdminContact />} />
-          <Route path="messages" element={<AdminMessages />} />
-          <Route path="clients" element={<AdminClients />} />
-          <Route path="website-status" element={<AdminWebsiteStatus />} />
-          <Route path="colours" element={<AdminColours />} />
-          <Route path="logs" element={<AdminLogs />} />
-          <Route path="settings" element={<AdminSettings />} />
+        <Route element={<ProtectedRoute />}>
+          <Route
+            path="/admin"
+            element={<AdminLayout />}
+          >
+            <Route index element={<Navigate to="/admin/dashboard" replace />} />
+            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="home" element={<AdminHome />} />
+            <Route path="service" element={<AdminService />} />
+            <Route path="projects" element={<AdminProjects />} />
+            <Route path="about" element={<AdminAbout />} />
+            <Route path="contact" element={<AdminContact />} />
+            <Route path="messages" element={<AdminMessages />} />
+            <Route path="clients" element={<AdminClients />} />
+            <Route path="website-status" element={<AdminWebsiteStatus />} />
+            <Route path="colours" element={<AdminColours />} />
+            <Route path="logs" element={<AdminLogs />} />
+            <Route path="settings" element={<AdminSettings />} />
+          </Route>
         </Route>
+
+        <Route path="/admin/login" element={<Login />} />
+        <Route path="/login" element={<Navigate to="/admin/login" replace />} />
 
         <Route
           path="/"

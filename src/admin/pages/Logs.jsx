@@ -22,7 +22,20 @@ function Logs() {
 
   return (
     <div className="logs-page">
-      
+      <div className="logs-summary">
+        <div>
+          <h2>Activity Logs</h2>
+          <p>Kila mtu anayeingia kwenye site anarekodiwa hapa.</p>
+        </div>
+
+        <button
+          className="logs-clear"
+          type="button"
+          onClick={handleClear}
+        >
+          <Trash2 size={15} /> Futa Logs
+        </button>
+      </div>
 
       <div className="logs-stats">
         <div className="logs-stat">

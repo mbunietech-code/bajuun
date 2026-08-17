@@ -1,13 +1,40 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Search, Bell, LogOut } from "lucide-react";
+import { clearAuth, getAuthToken } from "../ProtectedRoute.jsx";
+import { apiLogout } from "../api.js";
 
 const AdminNavbar = ({ pageTitle }) => {
+  const navigate = useNavigate();
+
+  const user = JSON.parse(
+    localStorage.getItem("bajuun_admin_user") || "{}"
+  );
+
+  const handleLogout = async () => {
+    const token = getAuthToken();
+
+    if (token) {
+      try {
+        await apiLogout(token);
+      } catch (err) {
+        console.error("Logout API failed", err);
+      }
+    }
+
+    clearAuth();
+    navigate("/admin/login", { replace: true });
+  };
+
+  const avatarLetter = (user.name || "A").charAt(0).toUpperCase();
+
   return (
     <header className="admin-navbar">
       <div className="admin-navbar-heading">
         <h1>{pageTitle}</h1>
-        <p>Welcome back, Amiri Bajuun</p>
+        <p>
+          Welcome back, {user.name || "Administrator"}
+        </p>
       </div>
 
       <div className="admin-navbar-right">
@@ -22,17 +49,21 @@ const AdminNavbar = ({ pageTitle }) => {
         </button>
 
         <div className="admin-navbar-profile">
-          <div className="admin-profile-avatar">A</div>
+          <div className="admin-profile-avatar">{avatarLetter}</div>
           <div className="admin-profile-info">
-            <strong>Amiri Bajuun</strong>
-            <span>Administrator</span>
+            <strong>{user.name || "Amiri Bajuun"}</strong>
+            <span>{user.email || "Administrator"}</span>
           </div>
         </div>
 
-        <Link className="admin-navbar-logout" to="/">
+        <button
+          className="admin-navbar-logout"
+          type="button"
+          onClick={handleLogout}
+        >
           <LogOut size={17} />
           <span>Logout</span>
-        </Link>
+        </button>
       </div>
     </header>
   );

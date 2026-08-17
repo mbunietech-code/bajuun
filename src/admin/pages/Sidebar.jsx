@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   House,
@@ -17,8 +17,26 @@ import {
   Palette,
   ScrollText,
 } from "lucide-react";
+import { clearAuth, getAuthToken } from "../ProtectedRoute.jsx";
+import { apiLogout } from "../api.js";
 
 const Sidebar = ({ activePage = "Dashboard", mobileOpen, onClose }) => {
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    const token = getAuthToken();
+
+    if (token) {
+      try {
+        await apiLogout(token);
+      } catch (err) {
+        console.error("Logout API failed", err);
+      }
+    }
+
+    clearAuth();
+    navigate("/admin/login", { replace: true });
+  };
   const menuItems = [
     {
       label: "Dashboard",
@@ -209,13 +227,14 @@ const Sidebar = ({ activePage = "Dashboard", mobileOpen, onClose }) => {
 
           
 
-            <Link
-              to="/"
+            <button
+              type="button"
               className="sidebar-footer-item logout-item"
+              onClick={handleLogout}
             >
               <LogOut size={17} />
               <span>Logout</span>
-            </Link>
+            </button>
 
           </div>
         </div>
