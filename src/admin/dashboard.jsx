@@ -13,37 +13,56 @@ import {
   CircleAlert,
   TrendingUp,
 } from "lucide-react";
+import { useContent } from "./ContentContext.jsx";
+import { getAnalytics } from "./analytics.js";
 
 import "./css/dashboard.css";
 
 const Dashboard = () => {
+  const { content } = useContent();
+  const analytics = getAnalytics();
+
+  const projectCount = content.projects?.projects?.length || 0;
+  const serviceCount = content.services?.services?.length || 0;
+  const messageCount = content.messages?.length || 0;
+  const clientCount = content.clients?.length || 0;
+  const totalVisits = analytics.totalVisits || 0;
+  const uniqueDevices = analytics.uniqueDevices?.length || 0;
+
   const stats = [
     {
       title: "Total Projects",
-      value: "24",
+      value: String(projectCount),
       description: "Active projects",
       icon: BriefcaseBusiness,
       trend: "+12.5%",
     },
     {
       title: "Total Services",
-      value: "12",
+      value: String(serviceCount),
       description: "Available services",
       icon: Building2,
       trend: "+8.2%",
     },
     {
       title: "Messages",
-      value: "48",
+      value: String(messageCount),
       description: "New inquiries",
       icon: MessageSquare,
       trend: "+18.4%",
     },
     {
       title: "Clients",
-      value: "156",
+      value: String(clientCount),
       description: "Total clients",
       icon: Users,
+      trend: "+10.1%",
+    },
+    {
+      title: "Site Visits",
+      value: String(totalVisits),
+      description: `${uniqueDevices} unique devices`,
+      icon: TrendingUp,
       trend: "+10.1%",
     },
   ];

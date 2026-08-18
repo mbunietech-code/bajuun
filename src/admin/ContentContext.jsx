@@ -1,4 +1,9 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
+import {
+  apiGetContent,
+  apiSaveContent,
+} from "./api.js";
+import { getAuthToken } from "./ProtectedRoute.jsx";
 
 const STORAGE_KEY = "bajuun_home_content_v1";
 
@@ -285,18 +290,53 @@ const defaultContent = {
 
 const ContentContext = createContext(null);
 
+function mergeContent(saved, defaults) {
+  const base = { ...defaults, ...saved };
+
+  Object.keys(defaults).forEach((key) => {
+    const defaultValue = defaults[key];
+    const savedValue = base[key];
+
+    if (savedValue === undefined || savedValue === null) {
+      base[key] = defaultValue;
+    }
+  });
+
+  return base;
+}
+
 export function ContentProvider({ children }) {
   const [content, setContent] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        return { ...defaultContent, ...JSON.parse(saved) };
+        return mergeContent(JSON.parse(saved), defaultContent);
       }
     } catch (e) {
       console.error("Failed to load content", e);
     }
     return defaultContent;
   });
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    apiGetContent()
+      .then((remote) => {
+        if (!active) return;
+        setContent((prev) => mergeContent({ ...prev, ...remote }, defaultContent));
+        setLoaded(true);
+      })
+      .catch((err) => {
+        console.warn("Using local content (API unavailable)", err.message);
+        setLoaded(true);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -305,6 +345,19 @@ export function ContentProvider({ children }) {
       console.error("Failed to save content", e);
     }
   }, [content]);
+
+  useEffect(() => {
+    const token = getAuthToken();
+    if (!loaded || !token) return;
+
+    const timer = setTimeout(() => {
+      apiSaveContent(content, token).catch((err) => {
+        console.warn("Failed to sync content to API", err.message);
+      });
+    }, 800);
+
+    return () => clearTimeout(timer);
+  }, [content, loaded]);
 
   useEffect(() => {
     const colors = content.colors || {};
@@ -337,6 +390,10 @@ export function ContentProvider({ children }) {
       ...prev,
       messages: [msg, ...(prev.messages || [])],
     }));
+
+    apiSaveMessage(msg).catch((err) => {
+      console.warn("Failed to save message to API", err.message);
+    });
   };
 
   return (
