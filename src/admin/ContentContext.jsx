@@ -2,6 +2,9 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 import {
   apiGetContent,
   apiSaveContent,
+  apiSaveMessage,
+  apiGetMessages,
+  apiUpdateMessages,
 } from "./api.js";
 import { getAuthToken } from "./ProtectedRoute.jsx";
 
@@ -351,13 +354,26 @@ export function ContentProvider({ children }) {
     if (!loaded || !token) return;
 
     const timer = setTimeout(() => {
-      apiSaveContent(content, token).catch((err) => {
+      const { messages: _messages, ...rest } = content;
+      apiSaveContent(rest, token).catch((err) => {
         console.warn("Failed to sync content to API", err.message);
       });
     }, 800);
 
     return () => clearTimeout(timer);
   }, [content, loaded]);
+
+  const refreshMessages = async () => {
+    const token = getAuthToken();
+    if (!token) return;
+
+    try {
+      const messages = await apiGetMessages(token);
+      setContent((prev) => ({ ...prev, messages }));
+    } catch (err) {
+      console.warn("Failed to refresh messages", err.message);
+    }
+  };
 
   useEffect(() => {
     const colors = content.colors || {};
@@ -379,6 +395,15 @@ export function ContentProvider({ children }) {
       ...prev,
       [section]: data,
     }));
+
+    if (section === "messages") {
+      const token = getAuthToken();
+      if (!token) return;
+
+      apiUpdateMessages(data, token).catch((err) => {
+        console.warn("Failed to sync messages to API", err.message);
+      });
+    }
   };
 
   const resetContent = () => {
@@ -398,7 +423,13 @@ export function ContentProvider({ children }) {
 
   return (
     <ContentContext.Provider
-      value={{ content, updateSection, resetContent, addMessage }}
+      value={{
+        content,
+        updateSection,
+        resetContent,
+        addMessage,
+        refreshMessages,
+      }}
     >
       {children}
     </ContentContext.Provider>

@@ -103,6 +103,24 @@ class ContentController extends Controller
         ], 201);
     }
 
+    public function updateMessages(Request $request)
+    {
+        $data = $request->validate([
+            'messages' => ['array'],
+        ]);
+
+        $page = Page::updateOrCreate(
+            ['slug' => 'messages'],
+            ['data' => $data['messages']]
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Messages updated.',
+            'messages' => $page->data,
+        ]);
+    }
+
     public function destroy(Request $request, string $slug)
     {
         Page::where('slug', $slug)->delete();

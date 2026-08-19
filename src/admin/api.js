@@ -90,3 +90,25 @@ export async function apiSaveMessage(msg) {
 
   return data;
 }
+
+export async function apiGetMessages(token) {
+  if (!token) throw new Error("Not authenticated");
+
+  const data = await request("/content/messages", {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  return data.data || [];
+}
+
+export async function apiUpdateMessages(messages, token) {
+  if (!token) throw new Error("Not authenticated");
+
+  const data = await request("/messages", {
+    method: "PUT",
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ messages }),
+  });
+
+  return data.messages || [];
+}

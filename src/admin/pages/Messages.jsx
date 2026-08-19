@@ -1,11 +1,15 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useContent } from "../ContentContext.jsx";
-import { Inbox, Mail, Phone, User } from "lucide-react";
+import { Inbox, Mail, Phone, User, RefreshCw } from "lucide-react";
 import "../css/Messages.css";
 
 function Messages() {
-  const { content, updateSection } = useContent();
+  const { content, updateSection, refreshMessages } = useContent();
   const messages = content.messages || [];
+
+  useEffect(() => {
+    refreshMessages();
+  }, [refreshMessages]);
 
   const deleteMessage = (index) => {
     updateSection("messages", messages.filter((_, i) => i !== index));
@@ -15,7 +19,17 @@ function Messages() {
     <div className="messages-page">
       <div className="messages-header">
         <h2>Messages</h2>
-        <p>{messages.length} messages received</p>
+        <div className="messages-header-right">
+          <p>{messages.length} messages received</p>
+          <button
+            className="messages-refresh"
+            type="button"
+            onClick={refreshMessages}
+            aria-label="Refresh messages"
+          >
+            <RefreshCw size={15} />
+          </button>
+        </div>
       </div>
 
       {messages.length === 0 ? (

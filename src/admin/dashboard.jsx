@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   Users,
   Building2,
@@ -35,80 +36,53 @@ const Dashboard = () => {
       value: String(projectCount),
       description: "Active projects",
       icon: BriefcaseBusiness,
-      trend: "+12.5%",
     },
     {
       title: "Total Services",
       value: String(serviceCount),
       description: "Available services",
       icon: Building2,
-      trend: "+8.2%",
     },
     {
       title: "Messages",
       value: String(messageCount),
       description: "New inquiries",
       icon: MessageSquare,
-      trend: "+18.4%",
     },
     {
       title: "Clients",
       value: String(clientCount),
       description: "Total clients",
       icon: Users,
-      trend: "+10.1%",
     },
     {
       title: "Site Visits",
       value: String(totalVisits),
       description: `${uniqueDevices} unique devices`,
       icon: TrendingUp,
-      trend: "+10.1%",
     },
   ];
 
-  const activities = [
-    {
-      id: "#PRJ-1024",
-      title: "Portfolio Website",
-      client: "Benjamin William Mkapa High School",
-      status: "Completed",
-      date: "16 Aug 2026",
-      type: "success",
-    },
-    {
-      id: "#PRJ-1023",
-      title: "Business Website",
-      client: "CMS",
-      status: "In Progress",
-      date: "15 Aug 2026",
-      type: "progress",
-    },
-    {
-      id: "#PRJ-1022",
-      title: "School Management System",
-      client: "BW MHS",
-      status: "Pending",
-      date: "14 Aug 2026",
-      type: "pending",
-    },
-    {
-      id: "#PRJ-1021",
-      title: "Mobile Application",
-      client: "Private Client",
-      status: "Completed",
-      date: "12 Aug 2026",
-      type: "success",
-    },
-    {
-      id: "#PRJ-1020",
-      title: "CMS Development",
-      client: "CMS",
-      status: "In Progress",
-      date: "10 Aug 2026",
-      type: "progress",
-    },
-  ];
+  const projects = content.projects?.projects || [];
+
+  const projectRows = projects.map((p) => ({
+    id: `#PRJ-${String(p.id).padStart(4, "0")}`,
+    title: p.title,
+    client: p.category || "—",
+    status: p.category || "Active",
+    type: p.category === "Mobile Apps" ? "success"
+      : p.category === "Design" ? "pending"
+      : "progress",
+    date: "—",
+  }));
+
+  const logs = analytics.logs || [];
+  const quickActivities = logs.slice(0, 4).map((log) => ({
+    title: `${log.device}`,
+    span: `Visited ${log.page}`,
+    time: log.time,
+    icon: log.type === "visit" ? "visit" : "default",
+  }));
 
   return (
     <div className="dashboard-page">
@@ -157,11 +131,6 @@ const Dashboard = () => {
                     {stat.description}
                   </span>
 
-                  <span className="stat-trend">
-                    <TrendingUp size={13} />
-                    {stat.trend}
-                  </span>
-
                 </div>
 
               </div>
@@ -192,10 +161,10 @@ const Dashboard = () => {
               </p>
             </div>
 
-            <button className="view-all-btn">
+            <Link className="view-all-btn" to="/admin/projects">
               View All
               <ArrowUpRight size={16} />
-            </button>
+            </Link>
 
           </div>
 
@@ -218,7 +187,7 @@ const Dashboard = () => {
 
               <tbody>
 
-                {activities.map((item) => (
+                {projectRows.map((item) => (
                   <tr key={item.id}>
 
                     <td>
@@ -310,104 +279,38 @@ const Dashboard = () => {
 
           <div className="activity-list">
 
-            <div className="activity-item">
-
-              <div className="activity-icon green">
-                <CheckCircle2 size={17} />
+            {quickActivities.length === 0 ? (
+              <div className="activity-item">
+                <div className="activity-icon green">
+                  <CheckCircle2 size={17} />
+                </div>
+                <div className="activity-text">
+                  <strong>No activity yet</strong>
+                  <span>Visitors will appear here</span>
+                </div>
               </div>
-
-              <div className="activity-text">
-                <strong>
-                  Project completed
-                </strong>
-
-                <span>
-                  Portfolio website was completed
-                </span>
-
-                <small>
-                  20 minutes ago
-                </small>
-              </div>
-
-            </div>
-
-
-            <div className="activity-item">
-
-              <div className="activity-icon blue">
-                <MessageSquare size={17} />
-              </div>
-
-              <div className="activity-text">
-                <strong>
-                  New message
-                </strong>
-
-                <span>
-                  You received a new inquiry
-                </span>
-
-                <small>
-                  1 hour ago
-                </small>
-              </div>
-
-            </div>
-
-
-            <div className="activity-item">
-
-              <div className="activity-icon orange">
-                <Clock3 size={17} />
-              </div>
-
-              <div className="activity-text">
-                <strong>
-                  Project in progress
-                </strong>
-
-                <span>
-                  CMS project updated
-                </span>
-
-                <small>
-                  3 hours ago
-                </small>
-              </div>
-
-            </div>
-
-
-            <div className="activity-item">
-
-              <div className="activity-icon purple">
-                <Users size={17} />
-              </div>
-
-              <div className="activity-text">
-                <strong>
-                  New client
-                </strong>
-
-                <span>
-                  A new client was added
-                </span>
-
-                <small>
-                  Yesterday
-                </small>
-              </div>
-
-            </div>
+            ) : (
+              quickActivities.map((a, i) => (
+                <div className="activity-item" key={i}>
+                  <div className={`activity-icon ${i % 2 === 0 ? "green" : "blue"}`}>
+                    <CheckCircle2 size={17} />
+                  </div>
+                  <div className="activity-text">
+                    <strong>{a.title}</strong>
+                    <span>{a.span}</span>
+                    <small>{a.time}</small>
+                  </div>
+                </div>
+              ))
+            )}
 
           </div>
 
 
-          <button className="activity-view-btn">
+          <Link className="activity-view-btn" to="/admin/logs">
             View All Activity
             <ArrowUpRight size={15} />
-          </button>
+          </Link>
 
         </div>
 
@@ -433,29 +336,29 @@ const Dashboard = () => {
 
           <div className="quick-actions">
 
-            <button>
+            <Link to="/admin/projects">
               <BriefcaseBusiness size={19} />
               <span>Add Project</span>
               <ArrowUpRight size={15} />
-            </button>
+            </Link>
 
-            <button>
+            <Link to="/admin/service">
               <Building2 size={19} />
               <span>Add Service</span>
               <ArrowUpRight size={15} />
-            </button>
+            </Link>
 
-            <button>
+            <Link to="/admin/messages">
               <MessageSquare size={19} />
               <span>View Messages</span>
               <ArrowUpRight size={15} />
-            </button>
+            </Link>
 
-            <button>
+            <Link to="/admin/clients">
               <Users size={19} />
               <span>Manage Clients</span>
               <ArrowUpRight size={15} />
-            </button>
+            </Link>
 
           </div>
 
@@ -480,20 +383,20 @@ const Dashboard = () => {
 
             <div className="overview-item">
               <span>Page Views</span>
-              <strong>12,480</strong>
-              <small>+14.8%</small>
+              <strong>{totalVisits.toLocaleString()}</strong>
+              <small>Total visits</small>
             </div>
 
             <div className="overview-item">
-              <span>Project Views</span>
-              <strong>4,280</strong>
-              <small>+9.4%</small>
+              <span>Device Visits</span>
+              <strong>{uniqueDevices.toLocaleString()}</strong>
+              <small>Unique devices</small>
             </div>
 
             <div className="overview-item">
               <span>Contact Requests</span>
-              <strong>186</strong>
-              <small>+21.6%</small>
+              <strong>{messageCount.toLocaleString()}</strong>
+              <small>Messages received</small>
             </div>
 
           </div>

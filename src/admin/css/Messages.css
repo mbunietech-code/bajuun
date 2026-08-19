@@ -3,6 +3,12 @@
 ========================================= */
 
 .messages-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 16px;
+
   margin-bottom: 20px;
 }
 
@@ -20,6 +26,43 @@
   color: #7c898d;
 
   font-size: 13px;
+}
+
+.messages-header-right {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.messages-header-right p {
+  margin: 0;
+}
+
+.messages-refresh {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 10px;
+
+  background: var(--accent, #00e676);
+
+  color: #111111;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.messages-refresh:hover {
+  background: var(--accent-hover, #00c964);
+
+  transform: rotate(90deg);
 }
 
 .messages-empty {

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Globe,
   Database,
@@ -10,11 +10,26 @@ import {
   MousePointerClick,
 } from "lucide-react";
 import { getAnalytics } from "../analytics.js";
+import { apiGetContent } from "../api.js";
 import "../css/WebsiteStatus.css";
 
 function WebsiteStatus() {
   const analytics = getAnalytics();
   const devices = analytics.uniqueDevices || [];
+
+  const [apiOnline, setApiOnline] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+
+    apiGetContent()
+      .then(() => active && setApiOnline(true))
+      .catch(() => active && setApiOnline(false));
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const statuses = [
     {
@@ -24,15 +39,19 @@ function WebsiteStatus() {
       icon: Globe,
     },
     {
-      label: "Local Storage",
-      detail: "CMS data saved locally",
+      label: "Database (MySQL)",
+      detail: "Content na messages zinahifadhiwa kwenye database",
       online: true,
       icon: Database,
     },
     {
       label: "API Connection",
-      detail: "Bado haijaunganishwa (frontend only)",
-      online: false,
+      detail: apiOnline === null
+        ? "Inaangaliwa..."
+        : apiOnline
+          ? "http://localhost:8000/api"
+          : "API haipatikani",
+      online: apiOnline === true,
       icon: Server,
     },
     {
@@ -58,6 +77,8 @@ function WebsiteStatus() {
       <div className="status-grid">
         {statuses.map((item, index) => {
           const Icon = item.icon;
+          const checking = apiOnline === null && item.label === "API Connection";
+
           return (
             <div className="status-card" key={index}>
               <div className={`status-icon ${item.online ? "online" : "offline"}`}>
@@ -68,7 +89,9 @@ function WebsiteStatus() {
                 <strong>{item.label}</strong>
                 <span>{item.detail}</span>
                 <span className={`status-badge ${item.online ? "online" : "offline"}`}>
-                  {item.online ? (
+                  {checking ? (
+                    "Checking..."
+                  ) : item.online ? (
                     <>
                       <CheckCircle2 size={13} /> Online
                     </>

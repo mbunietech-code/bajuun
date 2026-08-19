@@ -17,5 +17,6 @@ Route::middleware('auth:sanctum')->group(function () {
         return $request->user();
     });
     Route::put('/content', [ContentController::class, 'store']);
+    Route::put('/messages', [ContentController::class, 'updateMessages']);
     Route::delete('/content/{slug}', [ContentController::class, 'destroy']);
 });
