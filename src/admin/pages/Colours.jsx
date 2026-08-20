@@ -80,7 +80,6 @@ function Colours() {
   return (
     <EditorPage
       title="Colours"
-      note="Dhibiti rangi za kila sehemu ya site moja kwa moja. Mabadiliko yanaonekana mara moja."
       onSave={handleSave}
       saved={saved}
     >

@@ -328,7 +328,8 @@ export function ContentProvider({ children }) {
     apiGetContent()
       .then((remote) => {
         if (!active) return;
-        setContent((prev) => mergeContent({ ...prev, ...remote }, defaultContent));
+        const { sms: _sms, ...restRemote } = remote;
+        setContent((prev) => mergeContent({ ...prev, ...restRemote }, defaultContent));
         setLoaded(true);
       })
       .catch((err) => {
@@ -354,7 +355,7 @@ export function ContentProvider({ children }) {
     if (!loaded || !token) return;
 
     const timer = setTimeout(() => {
-      const { messages: _messages, ...rest } = content;
+      const { messages: _messages, sms: _sms, ...rest } = content;
       apiSaveContent(rest, token).catch((err) => {
         console.warn("Failed to sync content to API", err.message);
       });
@@ -416,8 +417,9 @@ export function ContentProvider({ children }) {
       messages: [msg, ...(prev.messages || [])],
     }));
 
-    apiSaveMessage(msg).catch((err) => {
+    return apiSaveMessage(msg).then((data) => data).catch((err) => {
       console.warn("Failed to save message to API", err.message);
+      throw err;
     });
   };
 

@@ -41,7 +41,6 @@ function Contact() {
   return (
     <EditorPage
       title="Contact Page Content"
-      note="Mabadiliko haya yanaonyeshwa kwenye public Contact page."
       onSave={handleSave}
       onReset={handleReset}
       saved={saved}

@@ -56,7 +56,6 @@ function Projects() {
   return (
     <EditorPage
       title="Projects Page Content"
-      note="Mabadiliko haya yanaonyeshwa kwenye public Projects page."
       onSave={handleSave}
       onReset={handleReset}
       saved={saved}

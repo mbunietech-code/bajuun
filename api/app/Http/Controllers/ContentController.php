@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Page;
+use App\Services\BeemSms;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -13,7 +14,7 @@ class ContentController extends Controller
         $pages = Page::all()->pluck('data', 'slug');
 
         if (! Auth::guard('sanctum')->check()) {
-            $pages = $pages->except('messages');
+            $pages = $pages->except(['messages', 'sms']);
         }
 
         return response()->json([
@@ -33,7 +34,7 @@ class ContentController extends Controller
             ], 404);
         }
 
-        if ($slug === 'messages' && ! Auth::guard('sanctum')->check()) {
+        if (in_array($slug, ['messages', 'sms']) && ! Auth::guard('sanctum')->check()) {
             return response()->json([
                 'success' => false,
                 'message' => 'Unauthorized.',
@@ -57,7 +58,7 @@ class ContentController extends Controller
         $content = $data['content'];
 
         foreach ($content as $slug => $value) {
-            if (is_null($value)) {
+            if (is_null($value) || $slug === 'sms') {
                 continue;
             }
 
@@ -97,10 +98,40 @@ class ContentController extends Controller
 
         $page->update(['data' => $messages]);
 
+        $sms = $this->notifyBySms($data);
+
         return response()->json([
             'success' => true,
             'message' => 'Message sent successfully.',
+            'sms' => $sms,
         ], 201);
+    }
+
+    protected function notifyBySms(array $data): array
+    {
+        try {
+            $beem = app(BeemSms::class);
+            $settings = $beem->settings();
+
+            if (! $settings['enabled'] || empty($settings['recipient'])) {
+                return ['sent' => false, 'reason' => 'SMS is disabled or no recipient configured.'];
+            }
+
+            $phone = $data['phone'] ?? '';
+            $subject = $data['subject'] ?? '';
+
+            $text = "New message from {$data['name']}"
+                . ($phone !== '' ? " (Phone: {$phone})" : '')
+                . ". Email: {$data['email']}."
+                . ($subject !== '' ? " Subject: {$subject}." : '')
+                . " Message: {$data['message']}";
+
+            $text = mb_substr($text, 0, 150);
+
+            return $beem->send($settings['recipient'], $text);
+        } catch (\Throwable $e) {
+            return ['sent' => false, 'error' => $e->getMessage()];
+        }
     }
 
     public function updateMessages(Request $request)

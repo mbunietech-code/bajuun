@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, Lock, AlertCircle } from "lucide-react";
+import { Eye, EyeOff, AlertCircle } from "lucide-react";
 import { apiLogin } from "../api.js";
 import "../css/login.css";
 
@@ -19,7 +19,7 @@ function Login() {
     setError("");
 
     if (!username.trim() || !password.trim()) {
-      setError("Tafadhali jaza username na password.");
+      setError("Please fill in your username and password.");
       return;
     }
 
@@ -34,7 +34,7 @@ function Login() {
 
       navigate("/admin/dashboard", { replace: true });
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Login failed. Check your credentials.");
     } finally {
       setLoading(false);
     }
@@ -46,8 +46,8 @@ function Login() {
         <div className="login-brand">CMS</div>
 
         <div className="login-heading">
-          <h1>Karibu tena</h1>
-          <p>Ingia ili udhibiti site yako.</p>
+          <h1>Welcome back</h1>
+          <p>Sign in to manage your website.</p>
         </div>
 
         <form className="login-form" onSubmit={handleSubmit}>
@@ -59,7 +59,7 @@ function Login() {
               type="text"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="admin"
+              placeholder="Enter username"
               autoComplete="username"
             />
           </div>
@@ -73,7 +73,7 @@ function Login() {
                 type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
+                placeholder="Enter password"
                 autoComplete="current-password"
               />
               <button
@@ -99,14 +99,12 @@ function Login() {
             className="login-submit"
             disabled={loading}
           >
-            {loading ? "Inaingia..." : "Login"}
+            {loading ? "Signing in..." : "Login"}
           </button>
         </form>
 
         <p className="login-footer">
-          <Lock size={12} style={{ verticalAlign: "middle", marginRight: 4 }} />
-          Default: admin / admin123 ·{" "}
-          <Link to="/">Rudi kwenye site</Link>
+          <Link to="/">Back to website</Link>
         </p>
       </div>
     </div>

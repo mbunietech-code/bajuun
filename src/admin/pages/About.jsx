@@ -82,7 +82,6 @@ function About() {
   return (
     <EditorPage
       title="About Page Content"
-      note="Mabadiliko haya yanaonyeshwa kwenye public About page."
       onSave={handleSave}
       onReset={handleReset}
       saved={saved}

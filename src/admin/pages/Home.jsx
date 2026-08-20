@@ -102,11 +102,6 @@ function Home() {
         </div>
       </div>
 
-      <p className="cms-note">
-        Mabadiliko haya yanaonyeshwa mara moja kwenye{" "}
-        <strong>public home page</strong> (data imehifadhiwa kwa localStorage).
-      </p>
-
       {/* ================= HERO ================= */}
       <section className="cms-section">
         <h3>Hero Section</h3>

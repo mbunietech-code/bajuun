@@ -112,3 +112,47 @@ export async function apiUpdateMessages(messages, token) {
 
   return data.messages || [];
 }
+
+export async function apiGetSmsSettings(token) {
+  if (!token) throw new Error("Not authenticated");
+
+  const data = await request("/sms/settings", {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  return data.settings || {};
+}
+
+export async function apiSaveSmsSettings(settings, token) {
+  if (!token) throw new Error("Not authenticated");
+
+  const data = await request("/sms/settings", {
+    method: "PUT",
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify(settings),
+  });
+
+  return data.settings || settings;
+}
+
+export async function apiGetSmsBalance(token) {
+  if (!token) throw new Error("Not authenticated");
+
+  const data = await request("/sms/balance", {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  return data;
+}
+
+export async function apiTestSms(settings, token) {
+  if (!token) throw new Error("Not authenticated");
+
+  const data = await request("/sms/test", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify(settings),
+  });
+
+  return data;
+}

@@ -53,7 +53,6 @@ function Service() {
   return (
     <EditorPage
       title="Service Page Content"
-      note="Mabadiliko haya yanaonyeshwa kwenye public Service page."
       onSave={handleSave}
       onReset={handleReset}
       saved={saved}

@@ -499,6 +499,43 @@
 
 
 /* =========================================================
+   NOTICE (success / error)
+========================================================= */
+
+.contact-notice {
+    margin-top: 18px;
+
+    padding: 14px 18px;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+}
+
+
+.contact-notice.success {
+    background: #223a2e;
+
+    border: 1px solid #2f9e5f;
+
+    color: #7dfcb4;
+}
+
+
+.contact-notice.error {
+    background: #3a2222;
+
+    border: 1px solid #d44c4c;
+
+    color: #ffb4b4;
+}
+
+
+/* =========================================================
    TABLET
 ========================================================= */
 

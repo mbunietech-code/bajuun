@@ -42,7 +42,6 @@ function Clients() {
   return (
     <EditorPage
       title="Clients"
-      note="Orodha ya clients inayoweza kubadilishwa."
       onSave={handleSave}
       onReset={handleReset}
       saved={saved}

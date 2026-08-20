@@ -14,20 +14,37 @@ function Contact() {
     message: "",
   });
   const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle");
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    addMessage({
-      ...form,
-      date: new Date().toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }),
-    });
-    setSent(true);
-    setForm({ name: "", email: "", phone: "", subject: "", message: "" });
-    setTimeout(() => setSent(false), 3000);
+
+    setStatus("sending");
+    setError("");
+
+    try {
+      await addMessage({
+        ...form,
+        date: new Date().toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        }),
+      });
+
+      setForm({ name: "", email: "", phone: "", subject: "", message: "" });
+      setSent(true);
+      setStatus("success");
+      setTimeout(() => {
+        setSent(false);
+        setStatus("idle");
+      }, 4000);
+    } catch (err) {
+      setSent(false);
+      setStatus("error");
+      setError(err.message || "Failed to send message. Please try again.");
+    }
   };
 
   const handleChange = (e) => {
@@ -265,11 +282,23 @@ function Contact() {
               type="submit"
               className="contact-submit"
             >
-              <span>{sent ? "Sent ✓" : c.formHeading}</span>
+              <span>{status === "sending" ? "Sending..." : sent ? "Sent ✓" : c.formHeading}</span>
               <strong>→</strong>
             </button>
 
           </form>
+
+          {status === "success" && (
+            <div className="contact-notice success">
+              ✓ Your message was sent successfully. We will get back to you soon.
+            </div>
+          )}
+
+          {status === "error" && (
+            <div className="contact-notice error">
+              ✕ {error}
+            </div>
+          )}
 
         </div>
 

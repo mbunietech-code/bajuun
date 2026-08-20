@@ -60,7 +60,7 @@ function App() {
             <Route path="clients" element={<AdminClients />} />
             <Route path="website-status" element={<AdminWebsiteStatus />} />
             <Route path="colours" element={<AdminColours />} />
-            <Route path="logs" element={<AdminLogs />} />
+<Route path="logs" element={<AdminLogs />} />
             <Route path="settings" element={<AdminSettings />} />
           </Route>
         </Route>

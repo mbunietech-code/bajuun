@@ -10,12 +10,12 @@ import {
   MessageSquare,
   Users,
   Activity,
-  Settings,
   LogOut,
   ChevronRight,
   X,
   Palette,
   ScrollText,
+  Settings,
 } from "lucide-react";
 import { clearAuth, getAuthToken } from "../ProtectedRoute.jsx";
 import { apiLogout } from "../api.js";
@@ -73,6 +73,11 @@ const Sidebar = ({ activePage = "Dashboard", mobileOpen, onClose }) => {
       icon: Palette,
       to: "/admin/colours",
     },
+    {
+      label: "Settings",
+      icon: Settings,
+      to: "/admin/settings",
+    },
   ];
 
   const dataItems = [
@@ -95,11 +100,6 @@ const Sidebar = ({ activePage = "Dashboard", mobileOpen, onClose }) => {
       label: "Activity Logs",
       icon: ScrollText,
       to: "/admin/logs",
-    },
-    {
-      label: "Settings",
-      icon: Settings,
-      to: "/admin/settings",
     },
   ];
 
@@ -222,7 +222,7 @@ const Sidebar = ({ activePage = "Dashboard", mobileOpen, onClose }) => {
 
       
 
-          {/* Optional Settings */}
+          
           <div className="sidebar-footer-links">
 
           
